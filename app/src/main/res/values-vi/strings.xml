@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onb_title">Lưu video chỉ với ba chạm</string>
+    <string name="onb_step1">Sao chép liên kết bài đăng, hoặc bấm Chia sẻ rồi chọn ứng dụng này</string>
+    <string name="onb_step2">Dán vào đây và chọn chất lượng</string>
+    <string name="onb_step3">Video được lưu vào thư viện của bạn</string>
+    <string name="onb_notif_note">Cho phép thông báo để xem tiến độ tải và biết khi video đã lưu xong. Chúng tôi không gửi quảng cáo.</string>
+    <string name="onb_allow">Cho phép thông báo</string>
+    <string name="onb_start">Bắt đầu</string>
+    <string name="onb_skip">Để sau</string>
+    <string name="onb_rights">Chỉ tải nội dung của bạn hoặc nội dung bạn được phép lưu.</string>
+
+    <string name="home_hint">Dán liên kết video</string>
+    <string name="home_paste">Dán</string>
+    <string name="home_clear">Xóa</string>
+    <string name="home_download">Tải xuống</string>
+    <string name="home_finding">Đang tìm video…</string>
+    <string name="home_supported">Hỗ trợ</string>
+    <string name="home_more">và nhiều nền tảng khác</string>
+    <string name="home_active">Đang tải</string>
+    <string name="home_premium_title">Nâng cấp Premium</string>
+    <string name="home_premium_body">Không quảng cáo, tải cả bài đăng trong một chạm, thư mục riêng tư</string>
+    <string name="home_tip">Mẹo: trong ứng dụng bất kỳ, bấm Chia sẻ → %1$s để khỏi phải sao chép và dán.</string>
+    <string name="clipboard_empty">Không thấy liên kết trong bộ nhớ tạm</string>
+
+    <string name="sheet_quality">Chất lượng</string>
+    <string name="q_best">Tốt nhất</string>
+    <string name="q_audio">Chỉ âm thanh</string>
+    <string name="sheet_items">Bài đăng có %1$d mục</string>
+    <string name="sheet_batch">Tải cả %1$d mục</string>
+    <string name="sheet_private">Lưu vào thư mục riêng tư</string>
+    <string name="sheet_private_sub">Không hiện trong thư viện</string>
+    <string name="sheet_started">Đã bắt đầu tải</string>
+    <string name="premium_tag">Premium</string>
+    <string name="storage_needed">Cần quyền bộ nhớ để lưu vào thư viện</string>
+
+    <string name="dl_title">Tệp đã tải</string>
+    <string name="dl_tab_gallery">Thư viện</string>
+    <string name="dl_tab_private">Riêng tư</string>
+    <string name="dl_empty">Chưa có gì ở đây</string>
+    <string name="dl_empty_sub">Video bạn lưu sẽ hiện ở đây</string>
+    <string name="dl_queued">Đang chờ…</string>
+    <string name="dl_starting">Đang bắt đầu…</string>
+    <string name="dl_failed">Thất bại</string>
+    <string name="dl_canceled">Đã hủy</string>
+    <string name="dl_retry">Thử lại</string>
+    <string name="dl_cancel">Hủy</string>
+    <string name="dl_share">Chia sẻ</string>
+    <string name="dl_delete">Xóa</string>
+    <string name="dl_delete_q">Xóa tệp này?</string>
+    <string name="dl_delete_body">Tệp sẽ bị xóa khỏi thiết bị.</string>
+    <string name="dl_open_fail">Không có ứng dụng nào mở được tệp này</string>
+    <string name="dl_private_locked">Giữ video ngoài thư viện ảnh với thư mục riêng tư.</string>
+    <string name="back">Quay lại</string>
+    <string name="cancel">Hủy</string>
+
+    <string name="pr_title">Premium</string>
+    <string name="pr_headline">Trả một lần. Dùng mãi mãi.</string>
+    <string name="pr_b1">Không còn quảng cáo trong ứng dụng</string>
+    <string name="pr_b2">Tải mọi ảnh và video của một bài đăng trong một chạm</string>
+    <string name="pr_b3">Thư mục riêng tư, ẩn khỏi thư viện ảnh</string>
+    <string name="pr_buy">Mở khóa với %1$s</string>
+    <string name="pr_buy_plain">Mở khóa Premium</string>
+    <string name="pr_restore">Khôi phục giao dịch</string>
+    <string name="pr_owned">Premium đang hoạt động. Cảm ơn bạn!</string>
+    <string name="pr_unavailable">Hiện chưa thể mua. Hãy kiểm tra Google Play rồi thử lại.</string>
+    <string name="pr_restored_none">Không tìm thấy giao dịch trước đó</string>
+
+    <string name="st_title">Cài đặt</string>
+    <string name="st_premium">Premium</string>
+    <string name="st_premium_on">Đang hoạt động</string>
+    <string name="st_premium_off">Gỡ quảng cáo và mở khóa mọi tính năng</string>
+    <string name="st_private_default">Mặc định lưu vào thư mục riêng tư</string>
+    <string name="st_engine">Cập nhật bộ máy tải</string>
+    <string name="st_engine_sub">Sửa các liên kết không còn tải được. Phiên bản %1$s</string>
+    <string name="st_engine_updating">Đang cập nhật…</string>
+    <string name="st_engine_done">Đã cập nhật bộ máy tải</string>
+    <string name="st_engine_latest">Đã là bản mới nhất</string>
+    <string name="st_engine_fail">Cập nhật thất bại. Hãy kiểm tra kết nối.</string>
+    <string name="st_notifications">Thông báo</string>
+    <string name="st_notifications_sub">Tiến độ và kết quả tải</string>
+    <string name="st_privacy">Lựa chọn quyền riêng tư quảng cáo</string>
+    <string name="st_all_app">Tải ứng dụng tất cả trong một</string>
+    <string name="st_all_app_sub">Một ứng dụng cho mọi nền tảng</string>
+    <string name="st_version">Phiên bản %1$s</string>
+    <string name="st_debug_premium">Debug: giả lập Premium</string>
+
+    <string name="err_invalid">Đây không phải là liên kết. Hãy sao chép liên kết bài đăng rồi dán lại.</string>
+    <string name="err_wrong_app">Ứng dụng này chỉ lưu từ %1$s. Hãy dùng ứng dụng tất cả trong một cho nền tảng khác.</string>
+    <string name="err_youtube">Ứng dụng này không hỗ trợ tải từ YouTube.</string>
+    <string name="err_unsupported">Liên kết này chưa được hỗ trợ.</string>
+    <string name="err_private">Bài đăng ở chế độ riêng tư hoặc cần đăng nhập nên không thể lưu.</string>
+    <string name="err_network">Không kết nối được tới trang. Hãy kiểm tra mạng rồi thử lại.</string>
+    <string name="err_no_media">Không tìm thấy video trong bài đăng này.</string>
+    <string name="err_interrupted">Quá trình tải bị gián đoạn. Bấm Thử lại.</string>
+    <string name="err_unknown">Không lấy được video này. Hãy thử cập nhật bộ máy tải trong Cài đặt.</string>
+
+    <string name="nt_channel_progress">Tiến độ tải</string>
+    <string name="nt_channel_done">Tải xong</string>
+    <string name="nt_downloading">Đang tải</string>
+    <string name="nt_preparing">Đang chuẩn bị tải…</string>
+    <string name="nt_saved">Đã lưu</string>
+    <string name="nt_failed">Tải thất bại</string>
+</resources>

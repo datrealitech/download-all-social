@@ -1,0 +1,7 @@
+# Copy to ads.properties and fill in the AdMob ids of each app in the series.
+# Any id left out falls back to Google's public test id. Debug builds always use test ids.
+universal.appId=ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
+universal.banner=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+universal.native=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+universal.interstitial=ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
+# tiktok.appId=...   instagram.appId=...   facebook.appId=...   twitter.appId=...
