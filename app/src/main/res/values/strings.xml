@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad_badge" translatable="false">Ad</string>
+
+    <!-- Onboarding -->
+    <string name="onb_title">Save videos in three taps</string>
+    <string name="onb_step1">Copy the link of a post, or tap Share and pick this app</string>
+    <string name="onb_step2">Paste it here and choose a quality</string>
+    <string name="onb_step3">The video lands in your gallery</string>
+    <string name="onb_notif_note">Allow notifications to see download progress and know when a video is saved. We don\'t send promotions.</string>
+    <string name="onb_allow">Allow notifications</string>
+    <string name="onb_start">Get started</string>
+    <string name="onb_skip">Not now</string>
+    <string name="onb_rights">Only download content you own or have permission to save.</string>
+
+    <!-- Home -->
+    <string name="home_hint">Paste a video link</string>
+    <string name="home_paste">Paste</string>
+    <string name="home_clear">Clear</string>
+    <string name="home_download">Download</string>
+    <string name="home_finding">Finding video…</string>
+    <string name="home_supported">Works with</string>
+    <string name="home_more">and more</string>
+    <string name="home_active">In progress</string>
+    <string name="home_premium_title">Go Premium</string>
+    <string name="home_premium_body">No ads, whole posts in one tap, private folder</string>
+    <string name="home_tip">Tip: in any app, tap Share → %1$s to skip copy and paste.</string>
+    <string name="home_signin">Sign in to %1$s</string>
+    <string name="home_signin_generic">Sign in on the site</string>
+    <string name="signin_title">Sign in to %1$s</string>
+    <string name="signin_done">Done</string>
+    <string name="signin_note">Sign in on the site, then tap Done. Your login stays on this device.</string>
+    <string name="st_signout">Sign out of all sites</string>
+    <string name="st_signout_sub">Removes the logins saved for downloading</string>
+    <string name="clipboard_empty">No link found in clipboard</string>
+
+    <!-- Info sheet -->
+    <string name="sheet_quality">Quality</string>
+    <string name="q_best">Best</string>
+    <string name="q_audio">Audio only</string>
+    <string name="sheet_items">%1$d items in this post</string>
+    <string name="sheet_batch">Download all %1$d items</string>
+    <string name="sheet_private">Save to private folder</string>
+    <string name="sheet_private_sub">Hidden from your gallery</string>
+    <string name="sheet_started">Download started</string>
+    <string name="premium_tag">Premium</string>
+    <string name="storage_needed">Storage permission is needed to save to the gallery</string>
+
+    <!-- Downloads -->
+    <string name="dl_title">Downloads</string>
+    <string name="dl_tab_gallery">Gallery</string>
+    <string name="dl_tab_private">Private</string>
+    <string name="dl_empty">Nothing here yet</string>
+    <string name="dl_empty_sub">Videos you save will show up here</string>
+    <string name="dl_queued">Waiting…</string>
+    <string name="dl_starting">Starting…</string>
+    <string name="dl_failed">Failed</string>
+    <string name="dl_canceled">Canceled</string>
+    <string name="dl_retry">Retry</string>
+    <string name="dl_cancel">Cancel</string>
+    <string name="dl_share">Share</string>
+    <string name="dl_delete">Delete</string>
+    <string name="dl_delete_q">Delete this file?</string>
+    <string name="dl_delete_body">It will be removed from your device.</string>
+    <string name="dl_open_fail">No app can open this file</string>
+    <string name="dl_private_locked">Keep videos out of your gallery with a private folder.</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Premium -->
+    <string name="pr_title">Premium</string>
+    <string name="pr_headline">Pay once. Keep it forever.</string>
+    <string name="pr_b1">No ads anywhere in the app</string>
+    <string name="pr_b2">Download every photo and video of a post in one tap</string>
+    <string name="pr_b3">Private folder hidden from your gallery</string>
+    <string name="pr_buy">Unlock for %1$s</string>
+    <string name="pr_buy_plain">Unlock Premium</string>
+    <string name="pr_restore">Restore purchase</string>
+    <string name="pr_owned">Premium is active. Thank you!</string>
+    <string name="pr_unavailable">Purchases aren\'t available right now. Check Google Play and try again.</string>
+    <string name="pr_restored_none">No previous purchase found</string>
+
+    <!-- Settings -->
+    <string name="st_title">Settings</string>
+    <string name="st_premium">Premium</string>
+    <string name="st_premium_on">Active</string>
+    <string name="st_premium_off">Remove ads and unlock everything</string>
+    <string name="st_private_default">Save to private folder by default</string>
+    <string name="st_engine">Update download engine</string>
+    <string name="st_engine_sub">Fixes links that stopped working. Version %1$s</string>
+    <string name="st_engine_updating">Updating…</string>
+    <string name="st_engine_done">Engine updated</string>
+    <string name="st_engine_latest">Already up to date</string>
+    <string name="st_engine_fail">Update failed. Check your connection.</string>
+    <string name="st_notifications">Notifications</string>
+    <string name="st_notifications_sub">Download progress and completion</string>
+    <string name="st_privacy">Ad privacy choices</string>
+    <string name="st_all_app">Get the all-in-one app</string>
+    <string name="st_all_app_sub">One app for every platform</string>
+    <string name="st_version">Version %1$s</string>
+    <string name="st_debug_premium">Debug: simulate Premium</string>
+
+    <!-- Errors -->
+    <string name="err_invalid">That doesn\'t look like a link. Copy the post link and paste it again.</string>
+    <string name="err_wrong_app">This app saves from %1$s only. Use the all-in-one app for other platforms.</string>
+    <string name="err_youtube">YouTube downloads aren\'t available in this app.</string>
+    <string name="err_unsupported">This link isn\'t supported yet.</string>
+    <string name="err_private">This site only shows this post to signed-in visitors. Sign in below and it will be tried again.</string>
+    <string name="err_network">Can\'t reach the site. Check your connection and try again.</string>
+    <string name="err_no_media">No video found in this post.</string>
+    <string name="err_interrupted">The download was interrupted. Tap Retry.</string>
+    <string name="err_unknown">Couldn\'t get this video. Try updating the download engine in Settings.</string>
+
+    <!-- Notifications -->
+    <string name="nt_channel_progress">Download progress</string>
+    <string name="nt_channel_done">Finished downloads</string>
+    <string name="nt_downloading">Downloading</string>
+    <string name="nt_preparing">Preparing download…</string>
+    <string name="nt_saved">Saved</string>
+    <string name="nt_failed">Download failed</string>
+</resources>
