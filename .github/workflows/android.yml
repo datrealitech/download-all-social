@@ -1,0 +1,38 @@
+name: Android build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install SDK platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+      - name: Build debug APKs
+        run: ./gradlew :app:assembleUniversalDebug :app:assembleTiktokDebug --console=plain
+      # Debug-signed, installable as-is. Most phones need the arm64-v8a file.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: savekit-debug-apks
+          path: |
+            app/build/outputs/apk/universal/debug/*arm64-v8a*.apk
+            app/build/outputs/apk/tiktok/debug/*arm64-v8a*.apk
+          retention-days: 14
