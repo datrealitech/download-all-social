@@ -21,6 +21,13 @@
     <string name="home_premium_title">Nâng cấp Premium</string>
     <string name="home_premium_body">Không quảng cáo, tải cả bài đăng trong một chạm, thư mục riêng tư</string>
     <string name="home_tip">Mẹo: trong ứng dụng bất kỳ, bấm Chia sẻ → %1$s để khỏi phải sao chép và dán.</string>
+    <string name="home_signin">Đăng nhập %1$s</string>
+    <string name="home_signin_generic">Đăng nhập trên trang</string>
+    <string name="signin_title">Đăng nhập %1$s</string>
+    <string name="signin_done">Xong</string>
+    <string name="signin_note">Đăng nhập trên trang, rồi bấm Xong. Thông tin đăng nhập chỉ lưu trên thiết bị này.</string>
+    <string name="st_signout">Đăng xuất khỏi mọi trang</string>
+    <string name="st_signout_sub">Xóa các phiên đăng nhập đã lưu để tải</string>
     <string name="clipboard_empty">Không thấy liên kết trong bộ nhớ tạm</string>
 
     <string name="sheet_quality">Chất lượng</string>
@@ -89,7 +96,7 @@
     <string name="err_wrong_app">Ứng dụng này chỉ lưu từ %1$s. Hãy dùng ứng dụng tất cả trong một cho nền tảng khác.</string>
     <string name="err_youtube">Ứng dụng này không hỗ trợ tải từ YouTube.</string>
     <string name="err_unsupported">Liên kết này chưa được hỗ trợ.</string>
-    <string name="err_private">Bài đăng ở chế độ riêng tư hoặc cần đăng nhập nên không thể lưu.</string>
+    <string name="err_private">Trang này chỉ hiện bài đăng cho người đã đăng nhập. Hãy đăng nhập bên dưới, ứng dụng sẽ thử lại.</string>
     <string name="err_network">Không kết nối được tới trang. Hãy kiểm tra mạng rồi thử lại.</string>
     <string name="err_no_media">Không tìm thấy video trong bài đăng này.</string>
     <string name="err_interrupted">Quá trình tải bị gián đoạn. Bấm Thử lại.</string>

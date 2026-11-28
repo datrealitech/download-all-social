@@ -25,6 +25,13 @@
     <string name="home_premium_title">Go Premium</string>
     <string name="home_premium_body">No ads, whole posts in one tap, private folder</string>
     <string name="home_tip">Tip: in any app, tap Share → %1$s to skip copy and paste.</string>
+    <string name="home_signin">Sign in to %1$s</string>
+    <string name="home_signin_generic">Sign in on the site</string>
+    <string name="signin_title">Sign in to %1$s</string>
+    <string name="signin_done">Done</string>
+    <string name="signin_note">Sign in on the site, then tap Done. Your login stays on this device.</string>
+    <string name="st_signout">Sign out of all sites</string>
+    <string name="st_signout_sub">Removes the logins saved for downloading</string>
     <string name="clipboard_empty">No link found in clipboard</string>
 
     <!-- Info sheet -->
@@ -98,7 +105,7 @@
     <string name="err_wrong_app">This app saves from %1$s only. Use the all-in-one app for other platforms.</string>
     <string name="err_youtube">YouTube downloads aren\'t available in this app.</string>
     <string name="err_unsupported">This link isn\'t supported yet.</string>
-    <string name="err_private">This post is private or needs a login, so it can\'t be saved.</string>
+    <string name="err_private">This site only shows this post to signed-in visitors. Sign in below and it will be tried again.</string>
     <string name="err_network">Can\'t reach the site. Check your connection and try again.</string>
     <string name="err_no_media">No video found in this post.</string>
     <string name="err_interrupted">The download was interrupted. Tap Retry.</string>

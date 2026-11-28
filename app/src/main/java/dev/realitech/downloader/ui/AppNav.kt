@@ -1,5 +1,7 @@
 package dev.realitech.downloader.ui
 
+import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +15,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dev.realitech.downloader.MainActivity
+import dev.realitech.downloader.core.Platform
+import dev.realitech.downloader.ui.screens.SignInScreen
 import dev.realitech.downloader.ui.screens.DownloadsScreen
 import dev.realitech.downloader.ui.screens.HomeScreen
 import dev.realitech.downloader.ui.screens.OnboardingScreen
@@ -23,6 +27,7 @@ private const val HOME = MainActivity.ROUTE_HOME
 private const val DOWNLOADS = MainActivity.ROUTE_DOWNLOADS
 private const val PREMIUM = "premium"
 private const val SETTINGS = "settings"
+private const val SIGN_IN = "signin"
 
 @Composable
 fun AppNav(vm: MainViewModel, pendingRoute: String?, onRouteConsumed: () -> Unit) {
@@ -34,6 +39,13 @@ fun AppNav(vm: MainViewModel, pendingRoute: String?, onRouteConsumed: () -> Unit
             true -> {
                 val nav = rememberNavController()
                 fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+
+                // A site asked for a login: show its login page, then go back and retry the link.
+                val signInFor = vm.signInFor
+                LaunchedEffect(signInFor) {
+                    if (signInFor != null) go(SIGN_IN)
+                    else if (nav.currentDestination?.route == SIGN_IN) nav.popBackStack()
+                }
 
                 LaunchedEffect(pendingRoute) {
                     when (pendingRoute) {
@@ -55,6 +67,19 @@ fun AppNav(vm: MainViewModel, pendingRoute: String?, onRouteConsumed: () -> Unit
                     }
                     composable(DOWNLOADS) {
                         DownloadsScreen(vm = vm, onBack = nav::popBackStack, onPremium = { go(PREMIUM) })
+                    }
+                    composable(SIGN_IN) {
+                        val link = signInFor
+                        BackHandler(onBack = vm::cancelSignIn)
+                        if (link != null) {
+                            SignInScreen(
+                                siteName = Platform.of(link).takeIf { it != Platform.OTHER }?.label
+                                    ?: Uri.parse(link).host.orEmpty(),
+                                loginUrl = vm.loginUrl(link),
+                                onDone = vm::finishSignIn,
+                                onCancel = vm::cancelSignIn,
+                            )
+                        }
                     }
                     composable(PREMIUM) { PremiumScreen(vm = vm, onBack = nav::popBackStack) }
                     composable(SETTINGS) {

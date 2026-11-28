@@ -13,7 +13,9 @@ import dev.realitech.downloader.data.DownloadItem
 import dev.realitech.downloader.engine.EngineException
 import dev.realitech.downloader.engine.MediaInfo
 import dev.realitech.downloader.engine.Quality
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -109,6 +111,38 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         url = ""
         fetch = FetchState.Idle
+    }
+
+    /** Link the user was looking up when a site demanded a login; drives the sign-in screen. */
+    var signInFor by mutableStateOf<String?>(null)
+        private set
+    var signedIn by mutableStateOf(c.logins.hasAny)
+        private set
+
+    fun loginUrl(url: String) = c.logins.loginUrl(url)
+
+    fun startSignIn() {
+        signInFor = Links.extract(url.trim())
+    }
+
+    fun cancelSignIn() {
+        signInFor = null
+    }
+
+    /** Stores the session the user just created and tries the link again with it. */
+    fun finishSignIn() {
+        val link = signInFor ?: return
+        signInFor = null
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { c.logins.capture(c.logins.domainsFor(link)) }
+            signedIn = c.logins.hasAny
+            submit()
+        }
+    }
+
+    fun signOutEverywhere() {
+        c.logins.clear()
+        signedIn = false
     }
 
     suspend fun resumeQueued() = c.repo.resumeQueued()

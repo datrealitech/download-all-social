@@ -30,6 +30,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Download
@@ -47,6 +48,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -80,6 +82,7 @@ import coil3.compose.AsyncImage
 import dev.realitech.downloader.R
 import dev.realitech.downloader.ads.NativeAdCard
 import dev.realitech.downloader.core.Brand
+import dev.realitech.downloader.core.ErrorKind
 import dev.realitech.downloader.core.Platform
 import dev.realitech.downloader.data.DownloadItem
 import dev.realitech.downloader.data.Status
@@ -196,6 +199,19 @@ fun HomeScreen(
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(if (vm.url.isBlank()) R.string.home_paste else R.string.home_download))
                     }
+                }
+            }
+
+            // "Login required" has a way forward: sign in on the site, then the link is retried.
+            if (fetch is FetchState.Failed && fetch.kind == ErrorKind.PRIVATE) {
+                val site = Platform.of(vm.url).takeIf { it != Platform.OTHER }?.label
+                OutlinedButton(onClick = vm::startSignIn, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+                    Icon(Icons.AutoMirrored.Rounded.Login, null, Modifier.size(20.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (site != null) stringResource(R.string.home_signin, site)
+                        else stringResource(R.string.home_signin_generic),
+                    )
                 }
             }
 

@@ -4,7 +4,7 @@ import android.net.Uri
 import dev.realitech.downloader.BuildConfig
 
 /** Platforms we recognise by host. Anything else is still handed to the extractor as [OTHER]. */
-enum class Platform(val id: String, val label: String, private vararg val hosts: String) {
+enum class Platform(val id: String, val label: String, vararg hosts: String) {
     TIKTOK("tiktok", "TikTok", "tiktok.com"),
     DOUYIN("douyin", "Douyin", "douyin.com", "iesdouyin.com"),
     INSTAGRAM("instagram", "Instagram", "instagram.com", "instagr.am"),
@@ -24,6 +24,8 @@ enum class Platform(val id: String, val label: String, private vararg val hosts:
     VK("vk", "VK", "vk.com", "vkvideo.ru"),
     SOUNDCLOUD("soundcloud", "SoundCloud", "soundcloud.com"),
     OTHER("other", "Web");
+
+    val hosts: List<String> = hosts.toList()
 
     private fun matches(host: String): Boolean =
         hosts.any { host == it || host.endsWith(".$it") } ||
@@ -58,7 +60,7 @@ object Brand {
         get() = if (isUniversal) {
             listOf(
                 Platform.TIKTOK, Platform.INSTAGRAM, Platform.FACEBOOK, Platform.X,
-                Platform.PINTEREST, Platform.REDDIT, Platform.SNAPCHAT, Platform.VIMEO,
+                Platform.PINTEREST, Platform.REDDIT, Platform.LINKEDIN, Platform.BLUESKY,
             )
         } else platforms
 }

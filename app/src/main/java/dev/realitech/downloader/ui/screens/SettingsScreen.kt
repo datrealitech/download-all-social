@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Notifications
@@ -119,6 +120,14 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onPremium: () -> Unit)
                     }
                 },
             )
+            if (vm.signedIn) {
+                Item(
+                    icon = Icons.AutoMirrored.Rounded.Logout,
+                    title = stringResource(R.string.st_signout),
+                    subtitle = stringResource(R.string.st_signout_sub),
+                    onClick = vm::signOutEverywhere,
+                )
+            }
             if (privacyOptions && !premium) {
                 Item(
                     icon = Icons.Rounded.PrivacyTip,

@@ -48,6 +48,22 @@ với `storeFile`, `storePassword`, `keyAlias`, `keyPassword` (file này đã n�
 - Premium được xác thực phía client qua Play Billing. Nếu cần chống gian lận, hãy thêm xác thực
   purchase token ở server.
 
+## Độ phủ nền tảng
+
+Đo bằng chính bộ lệnh của app trên các link thử công khai (chạy từ máy chủ, không đăng nhập):
+
+| Kết quả | Nền tảng |
+|---|---|
+| Tải được ngay | TikTok, Instagram, X, Bluesky, Dailymotion, Tumblr, Bilibili\*, VK, Weibo, Imgur, 9GAG, Kick, Odysee, Loom, Medal |
+| Thường đòi đăng nhập | Reddit, Facebook, LinkedIn, Vimeo, Douyin, Pinterest, một phần Instagram/TikTok |
+| Engine chưa hỗ trợ | Threads, Snapchat, Likee, Xiaohongshu, Rumble |
+
+\* Bilibili cần ffmpeg, nên chỉ chạy ở bản `universal`.
+
+Khi một trang đòi đăng nhập, app hiện nút **Đăng nhập**: người dùng đăng nhập ngay trên trang đó trong
+app, rồi link được thử lại với phiên đăng nhập ấy. App không thấy mật khẩu; cookie phiên chỉ lưu trên
+thiết bị (`core/SiteLogins.kt`) và xóa được trong Cài đặt. Hãy nêu điều này trong chính sách quyền riêng tư.
+
 ## Kiến trúc
 
 ```

@@ -7,6 +7,7 @@ import com.yausername.youtubedl_android.YoutubeDLRequest
 import dev.realitech.downloader.BuildConfig
 import dev.realitech.downloader.core.ErrorKind
 import dev.realitech.downloader.core.Links
+import dev.realitech.downloader.core.SiteLogins
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
@@ -61,7 +62,7 @@ class EngineException(val kind: ErrorKind, val detail: String?) : Exception(deta
  * Thin wrapper over yt-dlp. yt-dlp is what makes "any platform" realistic: it tracks
  * site changes for 1000+ sites and can be updated in place without shipping a new APK.
  */
-class Engine(private val context: Context) {
+class Engine(private val context: Context, private val logins: SiteLogins) {
     private val initLock = Mutex()
     @Volatile private var ready = false
 
@@ -183,6 +184,8 @@ class Engine(private val context: Context) {
         addOption("--no-warnings")
         addOption("--no-cache-dir")
         addOption("--socket-timeout", 20)
+        // Sessions the user signed in to; without them many sites answer "login required".
+        if (logins.hasAny) addOption("--cookies", logins.file.absolutePath)
     }
 
     private fun YoutubeDLRequest.format(q: Quality) {
@@ -279,9 +282,11 @@ class Engine(private val context: Context) {
             // Must come before the login check: "Requested format is not available" is about streams.
             listOf("requested format", "no video", "no media", "there is no video", "no formats")
                 .any { it in l } -> ErrorKind.NO_MEDIA
+            // Everything a signed-in session can usually get past, including bot walls.
             listOf(
                 "login", "log in", "logged-in", "logged in", "private", "cookies", "sign in",
-                "restricted", "members only", "followers",
+                "restricted", "members only", "followers", "authentication", "registered users",
+                "ip address is blocked", "challenge", "http error 401", "http error 403", "captcha",
             ).any { it in l } -> ErrorKind.PRIVATE
             "404" in l || l.endsWith("not found.") || l.endsWith("not found") -> ErrorKind.NO_MEDIA
             listOf(

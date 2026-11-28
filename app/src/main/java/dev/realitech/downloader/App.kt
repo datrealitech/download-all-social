@@ -7,6 +7,7 @@ import coil3.SingletonImageLoader
 import coil3.video.VideoFrameDecoder
 import dev.realitech.downloader.ads.AdsManager
 import dev.realitech.downloader.billing.BillingManager
+import dev.realitech.downloader.core.SiteLogins
 import dev.realitech.downloader.data.AppDb
 import dev.realitech.downloader.data.Prefs
 import dev.realitech.downloader.download.DownloadRepository
@@ -23,7 +24,8 @@ class AppContainer(app: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     val prefs = Prefs(app)
     val dao = AppDb.create(app).downloads()
-    val engine = Engine(app)
+    val logins = SiteLogins(app)
+    val engine = Engine(app, logins)
     val saver = MediaSaver(app)
     val repo = DownloadRepository(app, dao, engine, saver)
     val billing = BillingManager(app, prefs, scope)
