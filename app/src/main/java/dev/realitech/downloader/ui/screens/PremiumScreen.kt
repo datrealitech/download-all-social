@@ -123,7 +123,12 @@ fun PremiumScreen(vm: MainViewModel, onBack: () -> Unit) {
                 TextButton(
                     onClick = {
                         vm.billing.refresh { owned ->
-                            if (!owned) scope.launch { snackbar.showSnackbar(nothingToRestore) }
+                            when (owned) {
+                                true -> Unit
+                                false -> scope.launch { snackbar.showSnackbar(nothingToRestore) }
+                                // Play didn't answer: don't claim there is nothing to restore.
+                                null -> scope.launch { snackbar.showSnackbar(unavailable) }
+                            }
                         }
                     },
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),

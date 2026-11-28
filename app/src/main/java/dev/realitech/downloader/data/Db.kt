@@ -69,6 +69,10 @@ interface DownloadDao {
 
     @Query("UPDATE downloads SET status = 4 WHERE id = :id AND status = 0")
     suspend fun cancelIfQueued(id: Long): Int
+
+    /** Atomically takes a queued row; 0 means it was cancelled or taken in the meantime. */
+    @Query("UPDATE downloads SET status = 1, error = NULL WHERE id = :id AND status = 0")
+    suspend fun claim(id: Long): Int
 }
 
 @Database(entities = [DownloadItem::class], version = 1, exportSchema = false)

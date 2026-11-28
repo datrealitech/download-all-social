@@ -41,6 +41,8 @@ class App : Application(), SingletonImageLoader.Factory {
         c.billing.connect()
         c.scope.launch(Dispatchers.IO) {
             c.dao.failStale()
+            // Half-finished files from a killed process would otherwise sit in cache forever.
+            java.io.File(cacheDir, "jobs").deleteRecursively()
             // Unpack the extractor now so the first link doesn't pay for it.
             runCatching { c.engine.ensureReady() }
             // Sites change weekly; a stale extractor is the main reason links stop working.

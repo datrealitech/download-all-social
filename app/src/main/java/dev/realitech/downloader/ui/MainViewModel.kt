@@ -111,6 +111,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         fetch = FetchState.Idle
     }
 
+    suspend fun resumeQueued() = c.repo.resumeQueued()
+
     fun retry(item: DownloadItem) = viewModelScope.launch { c.repo.retry(item) }
     fun cancel(item: DownloadItem) = viewModelScope.launch { c.repo.cancel(item) }
     fun delete(item: DownloadItem) = viewModelScope.launch { c.repo.delete(item) }

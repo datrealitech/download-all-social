@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -64,10 +65,17 @@ class BillingManager(
         })
     }
 
-    /** Re-reads product and ownership from Play. [onResult] reports whether Premium is owned. */
-    fun refresh(onResult: ((Boolean) -> Unit)? = null) {
+    /** Entitlement as last stored on disk; [premium] starts false until this has been read. */
+    suspend fun isPremiumCached(): Boolean =
+        prefs.premiumCached.first() || (BuildConfig.DEBUG && prefs.debugPremium.first())
+
+    /**
+     * Re-reads product and ownership from Play.
+     * [onResult] gets true/false for owned/not owned, or null when Play couldn't be asked.
+     */
+    fun refresh(onResult: ((Boolean?) -> Unit)? = null) {
         if (!client.isReady) {
-            onResult?.invoke(premium.value)
+            onResult?.invoke(null)
             return connect()
         }
         val products = listOf(
@@ -93,7 +101,7 @@ class BillingManager(
                 scope.launch { prefs.setPremiumCached(owned) }
                 onResult?.invoke(owned)
             } else {
-                onResult?.invoke(premium.value)
+                onResult?.invoke(null)
             }
         }
     }

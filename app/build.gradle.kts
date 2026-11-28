@@ -50,7 +50,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.realitech.downloader"
-        minSdk = 24
+        // 26 = first release with adaptive icons and notification channels; below it is ~1% of devices.
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"

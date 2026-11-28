@@ -7,6 +7,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import dev.realitech.downloader.ui.AppNav
 import dev.realitech.downloader.ui.MainViewModel
 import dev.realitech.downloader.ui.theme.AppTheme
@@ -20,8 +22,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) handle(intent)
-        vm.ads.start(this)
+        // Reopening from Recents redelivers the original share intent; don't fetch that link again.
+        val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !fromHistory) handle(intent)
+        lifecycleScope.launch {
+            // Wait for the stored entitlement so a paying user never sees the consent form or ads.
+            if (!vm.billing.isPremiumCached()) vm.ads.start(this@MainActivity)
+            vm.resumeQueued()
+        }
         setContent {
             AppTheme {
                 AppNav(vm = vm, pendingRoute = pendingRoute.value, onRouteConsumed = { pendingRoute.value = null })

@@ -27,6 +27,8 @@ class DownloadRepository(
 
     val items = dao.observeAll()
 
+    private val cancelRequested: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     suspend fun enqueue(info: MediaInfo, quality: Quality, batch: Boolean, private: Boolean) {
         dao.insert(
             DownloadItem(
@@ -49,9 +51,21 @@ class DownloadRepository(
     }
 
     suspend fun cancel(item: DownloadItem) {
-        // Queued rows are simply flagged; a running one is stopped by killing its process,
-        // and the service records the cancellation when the extractor returns.
-        if (dao.cancelIfQueued(item.id) == 0) engine.cancel(processId(item.id))
+        // Queued rows are simply flagged. A running one is stopped by killing its process; the
+        // request is also remembered, because the process may not exist yet (engine still
+        // starting) or may already be gone (file being saved).
+        if (dao.cancelIfQueued(item.id) == 0) {
+            cancelRequested += item.id
+            engine.cancel(processId(item.id))
+        }
+    }
+
+    internal fun isCancelRequested(id: Long) = id in cancelRequested
+    internal fun clearCancel(id: Long) { cancelRequested -= id }
+
+    /** Picks the queue back up after the process was killed with downloads still waiting. */
+    suspend fun resumeQueued() {
+        if (dao.nextQueued() != null) runCatching { wakeService() }
     }
 
     suspend fun delete(item: DownloadItem) {

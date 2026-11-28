@@ -334,7 +334,7 @@ private fun InfoSheet(
     onDownload: (Quality, batch: Boolean, private: Boolean) -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val choices = remember(info) { Quality.choicesFor(info.heights) }
+    val choices = remember(info) { Quality.choicesFor(info) }
     var quality by rememberSaveable { mutableStateOf(Quality.BEST) }
     var batch by rememberSaveable { mutableStateOf(premium && info.itemCount > 1) }
     var private by rememberSaveable { mutableStateOf(premium && privateDefault) }

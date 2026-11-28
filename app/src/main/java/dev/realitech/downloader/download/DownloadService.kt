@@ -23,7 +23,10 @@ import dev.realitech.downloader.data.DownloadItem
 import dev.realitech.downloader.data.Status
 import dev.realitech.downloader.engine.EngineException
 import dev.realitech.downloader.engine.Quality
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -40,6 +43,8 @@ class DownloadService : Service() {
     private val wake = Channel<Unit>(Channel.CONFLATED)
     private val nm by lazy { getSystemService(NotificationManager::class.java) }
     @Volatile private var lastStartId = 0
+    @Volatile private var currentJob: Long? = null
+    @Volatile private var stopping = false
     private var lastNotifyAt = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -49,10 +54,11 @@ class DownloadService : Service() {
         createChannels()
         scope.launch {
             for (signal in wake) {
+                // Read the id BEFORE draining: stopSelf(id) is then a no-op if any start request
+                // arrived since, and that request left a wake signal, so the loop goes round again.
+                val startId = lastStartId
                 drainQueue()
-                // stopSelf(id) is a no-op if a newer start request arrived; that request
-                // also left a wake signal, so the loop simply goes round again.
-                stopSelf(lastStartId)
+                stopSelf(startId)
             }
         }
     }
@@ -71,6 +77,9 @@ class DownloadService : Service() {
     }
 
     override fun onDestroy() {
+        // Stop the extractor too, otherwise it keeps downloading with nobody to record the result.
+        stopping = true
+        currentJob?.let { (application as App).container.engine.cancel(DownloadRepository.processId(it)) }
         scope.cancel()
         super.onDestroy()
     }
@@ -85,14 +94,21 @@ class DownloadService : Service() {
 
     private suspend fun run(job: DownloadItem) {
         val c = (application as App).container
+        // Lost the row to a cancel that landed after it was read from the queue.
+        if (c.dao.claim(job.id) == 0) return
         val running = job.copy(status = Status.RUNNING, error = null)
-        c.dao.update(running)
+        currentJob = job.id
         c.repo.setProgress(job.id, -1f)
         notifyProgress(job.title, -1f, force = true)
 
         val dir = File(cacheDir, "jobs/${job.id}")
         dir.deleteRecursively()
+        // The outcome must reach the database even if the service is being torn down.
+        suspend fun finish(row: DownloadItem) = withContext(NonCancellable) { c.dao.update(row) }
+        fun failed(kind: ErrorKind, detail: String?) =
+            running.copy(status = Status.FAILED, error = "${kind.name}|${detail.orEmpty().take(300)}")
         try {
+            if (c.repo.isCancelRequested(job.id)) throw YoutubeDL.CanceledException()
             val files = c.engine.download(
                 url = job.url,
                 quality = Quality.byId(job.quality),
@@ -103,30 +119,51 @@ class DownloadService : Service() {
                 c.repo.setProgress(job.id, p)
                 notifyProgress(job.title, p, force = false)
             }
-            // First file completes this row; the rest of a batch become rows of their own.
-            files.forEachIndexed { i, file ->
+            if (c.repo.isCancelRequested(job.id)) throw YoutubeDL.CanceledException()
+
+            // Save everything first, then write rows: one file failing to save must not
+            // erase the record of the ones that made it.
+            var saveError: Exception? = null
+            val saved = files.mapNotNull { file ->
                 val title = if (files.size > 1) file.nameWithoutExtension.substringBeforeLast(" [") else job.title
-                val saved = c.saver.save(file, job.isPrivate)
-                val done = running.copy(
-                    title = title.ifBlank { job.title },
-                    status = Status.DONE,
-                    location = saved.location,
-                    mime = saved.mime,
-                    sizeBytes = saved.size,
-                )
-                if (i == 0) c.dao.update(done) else c.dao.insert(done.copy(id = 0, batch = false))
+                try {
+                    title.ifBlank { job.title } to c.saver.save(file, job.isPrivate)
+                } catch (e: Exception) {
+                    saveError = e
+                    null
+                }
+            }
+            if (saved.isEmpty()) throw saveError ?: EngineException(ErrorKind.NO_MEDIA, null)
+            withContext(NonCancellable) {
+                // First file completes this row; the rest of a batch become rows of their own.
+                saved.forEachIndexed { i, (title, s) ->
+                    val done = running.copy(
+                        title = title,
+                        status = Status.DONE,
+                        location = s.location,
+                        mime = s.mime,
+                        sizeBytes = s.size,
+                    )
+                    if (i == 0) c.dao.update(done) else c.dao.insert(done.copy(id = 0, batch = false))
+                }
             }
             notifyResult(job, ok = true)
         } catch (e: YoutubeDL.CanceledException) {
-            c.dao.update(running.copy(status = Status.CANCELED))
+            // Killed by the user, or by the service shutting down (then it can be retried).
+            finish(if (stopping) failed(ErrorKind.INTERRUPTED, null) else running.copy(status = Status.CANCELED))
+        } catch (e: CancellationException) {
+            finish(failed(ErrorKind.INTERRUPTED, null))
+            throw e
         } catch (e: EngineException) {
-            c.dao.update(running.copy(status = Status.FAILED, error = "${e.kind.name}|${e.detail.orEmpty()}"))
+            finish(failed(e.kind, e.detail))
             notifyResult(job, ok = false)
         } catch (e: Exception) {
-            c.dao.update(running.copy(status = Status.FAILED, error = "${ErrorKind.UNKNOWN.name}|${e.message.orEmpty().take(300)}"))
+            finish(failed(ErrorKind.UNKNOWN, e.message))
             notifyResult(job, ok = false)
         } finally {
+            currentJob = null
             dir.deleteRecursively()
+            c.repo.clearCancel(job.id)
             c.repo.setProgress(job.id, null)
         }
     }
@@ -175,7 +212,6 @@ class DownloadService : Service() {
     )
 
     private fun createChannels() {
-        if (Build.VERSION.SDK_INT < 26) return
         nm.createNotificationChannel(
             NotificationChannel(CH_PROGRESS, getString(R.string.nt_channel_progress), NotificationManager.IMPORTANCE_LOW),
         )
