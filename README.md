@@ -22,7 +22,7 @@ icon, màu và bộ id AdMob riêng.
 
 ```bash
 ./gradlew :app:assembleUniversalDebug     # APK debug, tách theo ABI
-./gradlew :app:bundleUniversalRelease     # AAB để đưa lên Play
+./gradlew :app:bundleUniversalRelease     # AAB để đưa lên Play (chạy riêng, không gộp với assemble)
 ./gradlew :app:assembleTiktokRelease      # app khác trong series
 ```
 

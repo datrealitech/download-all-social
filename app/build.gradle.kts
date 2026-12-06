@@ -100,10 +100,12 @@ android {
     }
 
     // The extractor ships native binaries; one APK per ABI keeps downloads small.
-    // (App Bundles split by ABI on their own and ignore this block.)
+    // App Bundles split by ABI on their own, and the build fails if both are requested,
+    // so per-ABI APKs are switched off whenever a bundle task is being run.
+    val buildingBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
     splits {
         abi {
-            isEnable = true
+            isEnable = !buildingBundle
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
             isUniversalApk = false
